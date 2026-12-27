@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SaneMap - Informações de redes</title>
+  <link rel="icon" href="img/i2.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css">
+  <link rel="stylesheet" href="css/mapa.css">
+</head>
+<body>
+  <aside id="painel" aria-label="Busca e filtros">
+    <header>
+      <h1>SaneMap</h1>
+      <p id="status" role="status">Carregando marcações…</p>
+      <button id="alternar" type="button" aria-expanded="false" aria-controls="corpo">Filtros</button>
+    </header>
+    <input id="busca" type="search" placeholder="Buscar rua, quadra ou observação" aria-label="Buscar marcação" autocomplete="off">
+    <div id="corpo">
+      <div id="filtros" role="group" aria-label="Filtrar por diâmetro da rede"></div>
+      <label class="opcao"><input id="registros" type="checkbox"> Mostrar setores de registros</label>
+      <ul id="resultados"></ul>
+    </div>
+    <footer>
+      <button id="nova" class="primario" type="button">Nova marcação</button>
+      <button id="baixar" type="button" hidden></button>
+    </footer>
+  </aside>
+
+  <main>
+    <div id="map"></div>
+    <div id="acoes">
+      <button id="localizar" type="button">Minha localização</button>
+      <button id="enquadrar" type="button">Ver tudo</button>
+      <button id="base" type="button">Satélite</button>
+    </div>
+    <p id="aviso" role="status" hidden></p>
+  </main>
+
+  <dialog id="dialogo">
+    <form id="formulario" method="dialog">
+      <h2>Nova marcação</h2>
+      <p id="coord"></p>
+      <label>Endereço (bairro, quadra, lote, número)<input name="endereço" required></label>
+      <div class="dupla">
+        <label>Rede (ex.: 60mm)<input name="rede(tipo)"></label>
+        <label>Profundidade (ex.: 80cm)<input name="profundidade" required></label>
+        <label>Distância (ex.: 130cm)<input name="distância" required></label>
+        <label>Lado (par, ímpar)<input name="lado" required></label>
+      </div>
+      <label>Observações<textarea name="observações" rows="3"></textarea></label>
+      <p class="nota">A marcação fica salva só neste aparelho até você baixar o map.geojson atualizado e enviá-lo ao GitHub.</p>
+      <div class="botoes">
+        <button type="button" id="cancelar">Cancelar</button>
+        <button class="primario" value="salvar">Salvar marcação</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/markercluster/leaflet.markercluster.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

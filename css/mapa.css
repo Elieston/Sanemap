@@ -1,0 +1,74 @@
+:root{color-scheme:light;--fundo:#f4f8f9;--cartao:#fff;--texto:#102a3a;--suave:#566c79;--linha:#d5e1e6;--agua:#0867a8;--sobre:#fff}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--fundo:#0e1d27;--cartao:#162b38;--texto:#e6f0f4;--suave:#9db3bf;--linha:#2a4352;--agua:#4db2ee;--sobre:#06202f}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{display:flex;font:15px/1.4 Barlow,system-ui,sans-serif;background:var(--fundo);color:var(--texto);overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--cartao);border:1px solid var(--linha);border-radius:8px;padding:9px 14px;font-weight:600}
+button:hover{border-color:var(--agua)}
+:focus-visible{outline:3px solid var(--agua);outline-offset:2px}
+.primario{background:var(--agua);border-color:var(--agua);color:var(--sobre)}
+input:not([type=checkbox]),textarea{width:100%;padding:10px 12px;border:1px solid var(--linha);border-radius:8px;background:var(--fundo);font-size:16px}
+
+#painel{width:360px;display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--cartao);border-right:1px solid var(--linha);min-height:0;z-index:1}
+header{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+h1{margin:0;font-size:28px;font-weight:700;color:var(--agua)}
+#status{margin:0;color:var(--suave);flex:1}
+#alternar{display:none}
+#corpo{display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
+#filtros{display:flex;flex-wrap:wrap;gap:6px}
+#filtros button{display:flex;align-items:center;gap:6px;padding:5px 10px;font-weight:500;border-radius:99px}
+#filtros button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--cor)}
+#filtros button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.opcao{display:flex;gap:8px;align-items:center}
+#resultados{list-style:none;margin:0 -16px;padding:0;overflow:auto;flex:1;border-top:1px solid var(--linha)}
+#resultados button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--linha);border-left:5px solid var(--cor);border-radius:0;background:none}
+#resultados button:hover{background:var(--fundo)}
+#resultados small{display:block;color:var(--suave);font-weight:400}
+#resultados .vazio{padding:16px;color:var(--suave)}
+#painel footer{display:flex;gap:8px;flex-wrap:wrap}
+#painel footer button{flex:1}
+
+main{flex:1;position:relative;min-width:0;min-height:0}
+#map{height:100%;background:var(--fundo)}
+#acoes{position:absolute;top:12px;right:12px;z-index:1000;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#acoes button{box-shadow:0 2px 8px #0003}
+#aviso{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:1000;margin:0;width:max-content;max-width:90%;padding:10px 16px;border-radius:8px;background:var(--texto);color:var(--cartao)}
+
+.ponto{border-radius:50%;background:var(--cor);border:3px solid #fff;box-shadow:0 1px 5px #0008}
+.ponto.novo{border-color:#ffd43b}
+.grupo{display:grid;place-items:center;border-radius:50%;background:#0867a8;color:#fff;font-weight:700;border:3px solid #fff;box-shadow:0 2px 8px #0006}
+.eu{border-radius:50%;background:#1a8cff;border:3px solid #fff;box-shadow:0 0 0 8px #1a8cff44}
+.leaflet-container{font:inherit}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--cartao);color:var(--texto)}
+.ficha h3{margin:0 0 8px;font-size:17px}
+.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 10px}
+.ficha dt{color:var(--suave)}
+.ficha dd{margin:0;font-weight:600}
+.ficha button,.ficha a{display:inline-block;margin:0 6px 0 0;padding:6px 12px;border-radius:8px;text-decoration:none;font-weight:600}
+.leaflet-container .ficha a.primario{color:var(--sobre)}
+
+dialog{width:min(480px,94vw);border:1px solid var(--linha);border-radius:14px;background:var(--cartao);color:var(--texto);padding:20px}
+dialog::backdrop{background:#0007}
+dialog h2{margin:0}
+dialog label{display:block;margin-bottom:10px}
+.dupla{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+#coord,.nota{color:var(--suave)}
+.botoes{display:flex;gap:8px;justify-content:flex-end}
+
+@media (max-width:760px){
+  body{flex-direction:column;height:100dvh}
+  main{order:1;flex:1}
+  #painel{order:2;width:100%;max-height:65dvh;border-right:0;border-top:1px solid var(--linha);gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  h1{font-size:22px}
+  #alternar{display:block;padding:4px 12px}
+  #corpo{display:none}
+  #painel.aberto{height:65dvh}
+  #painel.aberto #corpo{display:flex}
+  #acoes{top:8px;right:8px;left:52px}
+  #acoes button{padding:7px 10px}
+}
+/* Ao marcar, o toque vai direto ao mapa, mesmo sobre pontos e setores */
+.marcando{cursor:crosshair}
+.marcando .leaflet-marker-pane *,.marcando .leaflet-overlay-pane *{pointer-events:none!important}
