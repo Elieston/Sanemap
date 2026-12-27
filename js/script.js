@@ -239,11 +239,7 @@ function lerPendentes() {
 function gravarPendentes(lista) {
   try { localStorage.setItem(CHAVE, JSON.stringify(lista)); return true; } catch { return false; }
 }
-function mostrarDownload() {
-  const n = itens.filter(i => i.pendente).length;
-  $('baixar').hidden = !n || !original;
-  $('baixar').textContent = `Baixar map.geojson (+${n})`;
-}
+function mostrarDownload() {}
 
 function marcar(ativo) {
   marcando = ativo;
